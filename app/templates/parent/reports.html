@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-5xl mx-auto space-y-8">
+    <div class="border-b border-gray-700 pb-5">
+        <h1 class="text-3xl font-extrabold text-white">AI Intelligence Reports</h1>
+        <p class="text-gray-400 mt-1">Generated insights directly from the AI Guardian agent team.</p>
+    </div>
+    
+    <!-- Behavior Coach Report -->
+    <div class="glass-card p-6 border-l-4 border-brandPurple">
+        <div class="flex items-start">
+            <div class="bg-brandPurple p-4 rounded-full text-white mr-5 shadow-lg shadow-purple-500/30">
+                <i class="fa-solid fa-heart text-xl"></i>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-2 text-white">Behavior Coach Summary</h3>
+                <span class="text-xs text-gray-500 mb-3 block"><i class="fa-regular fa-clock"></i> Today at 4:30 PM</span>
+                <p class="text-gray-300 leading-relaxed bg-gray-800/50 p-4 rounded-lg border border-gray-700 italic">
+                    "Today was a fantastic day! The child negotiated 30 minutes of extra time by completing a math quiz. 
+                    They transitioned off the device when the timer ended without any signs of frustration. 
+                    I highly recommend maintaining this 120-minute daily boundary; the consistency is yielding great emotional regulation."
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Safety Guardian Report -->
+    <div class="glass-card p-6 border-l-4 border-red-500">
+        <div class="flex items-start">
+            <div class="bg-red-500 p-4 rounded-full text-white mr-5 shadow-lg shadow-red-500/30">
+                <i class="fa-solid fa-shield-halved text-xl"></i>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-2 text-white">Safety Guardian Alert</h3>
+                <span class="text-xs text-gray-500 mb-3 block"><i class="fa-regular fa-clock"></i> Today at 2:15 PM</span>
+                <p class="text-gray-300 leading-relaxed bg-gray-800/50 p-4 rounded-lg border border-gray-700 italic">
+                    "I blocked an attempt to search for an inappropriate game at 2:15 PM. 
+                    I gently redirected them to an educational science channel instead, explaining that the game wasn't safe. 
+                    They accepted the redirection well."
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Report -->
+    <div class="glass-card p-6 border-l-4 border-brandBlue">
+        <div class="flex items-start">
+            <div class="bg-brandBlue p-4 rounded-full text-white mr-5 shadow-lg shadow-blue-500/30">
+                <i class="fa-solid fa-chart-pie text-xl"></i>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-2 text-white">Weekly Analytics Insight</h3>
+                <span class="text-xs text-gray-500 mb-3 block"><i class="fa-regular fa-clock"></i> Yesterday</span>
+                <p class="text-gray-300 leading-relaxed bg-gray-800/50 p-4 rounded-lg border border-gray-700 italic">
+                    "Screen time limit adherence is up 15% this week. Educational content consumption now accounts for 40% of total screen time, 
+                    a significant improvement from last week's 25%. Keep up the positive reinforcement!"
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

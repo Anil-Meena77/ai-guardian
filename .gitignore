@@ -1,0 +1,22 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.env
+
+# Flask / SQLite
+instance/
+*.sqlite3
+*.db
+
+# IDEs
+.vscode/
+.idea/
+
+# macOS
+.DS_Store

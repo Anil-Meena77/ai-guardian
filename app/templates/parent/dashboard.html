@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-7xl mx-auto space-y-8">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-gray-700 pb-5">
+        <div>
+            <h1 class="text-3xl font-extrabold text-white">Parent Dashboard</h1>
+            <p class="text-gray-400 mt-1">Real-time overview of your child's digital well-being.</p>
+        </div>
+        <a href="{{ url_for('parent.reports') }}" class="mt-4 md:mt-0 bg-gray-800 hover:bg-gray-700 text-white font-medium py-2 px-5 rounded-lg transition border border-gray-600 shadow-sm">
+            View Full Reports <i class="fa-solid fa-arrow-right ml-2 text-brandPurple"></i>
+        </a>
+    </div>
+
+    <!-- KPIs -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card p-6 border-t-4 border-green-500 relative overflow-hidden">
+            <h3 class="text-gray-400 text-xs font-bold uppercase tracking-widest mb-1">AI Behavior Score</h3>
+            <div class="flex items-baseline">
+                <div class="text-5xl font-black text-green-400">92</div>
+                <div class="text-xl text-gray-500 ml-2">/ 100</div>
+            </div>
+            <p class="text-sm text-green-500 mt-3 font-medium"><i class="fa-solid fa-arrow-up"></i> +4 pts from yesterday</p>
+            <i class="fa-solid fa-ranking-star absolute -bottom-4 -right-4 text-7xl text-green-500 opacity-10"></i>
+        </div>
+        
+        <div class="glass-card p-6 border-t-4 border-brandBlue relative overflow-hidden">
+            <h3 class="text-gray-400 text-xs font-bold uppercase tracking-widest mb-1">Screen Time Today</h3>
+            <div class="text-5xl font-black text-brandBlue">1h 15m</div>
+            <p class="text-sm text-gray-400 mt-3">45m remaining (Limit: 2h)</p>
+            <i class="fa-solid fa-stopwatch absolute -bottom-4 -right-4 text-7xl text-brandBlue opacity-10"></i>
+        </div>
+
+        <div class="glass-card p-6 border-t-4 border-yellow-400 relative overflow-hidden">
+            <h3 class="text-gray-400 text-xs font-bold uppercase tracking-widest mb-1">Learning Stars</h3>
+            <div class="text-5xl font-black text-yellow-400">12 <i class="fa-solid fa-star text-3xl align-middle pb-1"></i></div>
+            <p class="text-sm text-gray-400 mt-3">Earned via AI chores.</p>
+            <i class="fa-solid fa-graduation-cap absolute -bottom-4 -right-4 text-7xl text-yellow-400 opacity-10"></i>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="glass-card p-6 mt-8">
+        <h2 class="text-xl font-bold mb-6 text-white flex items-center">
+            <i class="fa-solid fa-chart-line text-brandPurple mr-3"></i> Weekly Behavior Trend
+        </h2>
+        <div class="h-72 w-full">
+            <canvas id="scoreChart"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Initialize Chart.js with mock data
+        renderScoreChart('scoreChart', [75, 82, 80, 88, 85, 90, 92]);
+        
+        // Simulate an agent processing analytics for the dashboard
+        setTimeout(() => {
+            AgentVisualizer.show(
+                'Analytics', 
+                'Analyzing the weekly trend: The child has been choosing educational videos more frequently. I have adjusted the AI Score +4 points accordingly.', 
+                7000
+            );
+        }, 1500);
+    });
+</script>
+{% endblock %}
